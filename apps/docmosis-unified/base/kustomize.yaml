@@ -1,0 +1,13 @@
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: docmosis-unified
+  namespace: flux-system
+spec:
+  path: ./apps/docmosis-unified/${ENVIRONMENT}/base
+  postBuild:
+    substitute:
+      NAMESPACE: "docmosis-unified"
+      WI_NAME: "docmosis-unified"
+      TEAM_NOTIFICATION_CHANNEL: "docmosis-builds"
+      TEAM_AAD_GROUP_ID: "253a03f0-6310-40d2-a286-1de6ac85f052"

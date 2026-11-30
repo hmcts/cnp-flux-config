@@ -1,0 +1,57 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: docmosis-unified
+spec:
+  releaseName: docmosis-unified
+  timeout: 10m
+  values:
+    disableTraefikTls: true
+    language: java
+    applicationPort: 8080
+    replicas: 2
+    useInterpodAntiAffinity: true
+    readinessPath: /api/ping
+    livenessPath: /api/ping
+    ingressSessionAffinity:
+      enabled: true
+    envFromSecret: docmosis-secret
+    image: hmctsprod.azurecr.io/docmosis/docmosis-unified:prod-c2b518f-20261116155129 #{"$imagepolicy": "flux-system:docmosis-unified"}
+    java:
+      replicas: 2
+      autoscaling:
+        enabled: true
+        maxReplicas: 10
+        cpu:
+          averageUtilization: 50
+        memory:
+          averageUtilization: 50
+      memoryRequests: "3Gi"
+      memoryLimits: "4Gi"
+      cpuRequests: "2000m"
+      cpuLimits: "3000m"
+  # Templates are read from the environment's storage account (DOCMOSIS_TEMPLATESDIR in docmosis-secret).
+  # The workload identity proxy sidecar lets Docmosis authenticate to it with the managed identity.
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              kind: Deployment
+            patch: |
+              apiVersion: apps/v1
+              kind: Deployment
+              metadata:
+                name: docmosis-unified-base
+              spec:
+                template:
+                  metadata:
+                    annotations:
+                      azure.workload.identity/inject-proxy-sidecar: "true"
+  chart:
+    spec:
+      chart: base
+      version: 1.2.0
+      sourceRef:
+        kind: HelmRepository
+        name: hmctspublic-oci
+        namespace: flux-system
