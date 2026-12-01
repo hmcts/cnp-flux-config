@@ -56,7 +56,6 @@ resources:
   - ../../../apps/cath/base/kustomize.yaml
   - ../../../apps/enforcement/base/kustomize.yaml
   - ../../../apps/rota/base/kustomize.yaml
-  - ../../../apps/apim/base/kustomize.yaml
   - ../../../apps/amp/base/kustomize.yaml
   - ../../../apps/dynatrace/base/kustomize.yaml
   - ../../../apps/dynatrace/dynakube/kustomize.yaml
@@ -66,6 +65,10 @@ resources:
   - ../../../apps/transcribe/base/kustomize.yaml
 patches:
   - path: ../../../apps/base/kustomize.yaml
+    target:
+      kind: Kustomization
+      annotationSelector: hmcts.github.com/kustomize-defaults != disabled
+  - path: ../../../apps/base/java4shell-mitigation-patch.yaml
     target:
       kind: Kustomization
       annotationSelector: hmcts.github.com/kustomize-defaults != disabled
