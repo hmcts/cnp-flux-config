@@ -6,10 +6,8 @@ spec:
   releaseName: et-cos
   values:
     java:
-      image: hmctsprod.azurecr.io/et/cos:pr-3196-d6af2c2-20261110102359 #{"$imagepolicy": "flux-system:demo-et-cos"}
+      image: hmctsprod.azurecr.io/et/cos:prod-ebea877-20261201095157 #{"$imagepolicy": "flux-system:demo-et-cos"}
       environment:
-        CCD_SDK_DECENTRALISED_ES_INDEXER_ENABLED: true
-        ET_SERVICEBUS_SCHEDULER_ENABLED: true
         ELASTIC_SEARCH_HOSTS: http://ccd-data-0.service.core-compute-demo.internal:9200
         RD_PROFESSIONAL_API_URL: http://rd-professional-api-demo.service.core-compute-demo.internal
         RD_COMMONDATA_API_URL: http://rd-commondata-api-demo.service.core-compute-demo.internal
@@ -21,3 +19,4 @@ spec:
         RESTART_MANUALLY: 1
         CRON_BFACTION_TASK: 0 */2 * * * ?
         CRON_UPDATE_TRANSFERRED_CASE_LINKS: 0 */30 * * * ?
+        SECURE_DOC_STORE_FEATURE: true
