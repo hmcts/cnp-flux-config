@@ -1,0 +1,22 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: cath-crons-display-from-subscriptions
+spec:
+  releaseName: cath-crons-display-from-subscriptions
+  values:
+    job:
+      releaseNameOverride: cath-crons-display-from-subscriptions
+      image: hmctsprod.azurecr.io/cath/cath-crons:prod-d191cc3-20261127125100 # {"$imagepolicy": "flux-system:cath-crons-display-from-subscriptions"}
+      backoffLimit: 0
+      environment:
+        SCRIPT_NAME: display-from-subscriptions
+  chart:
+    spec:
+      chart: cath-crons
+      version: ">=0.1.0-0"
+      sourceRef:
+        kind: HelmRepository
+        name: hmctsprod-oci
+        namespace: flux-system
+      interval: 1m
