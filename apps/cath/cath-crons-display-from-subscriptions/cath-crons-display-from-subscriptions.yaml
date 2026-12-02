@@ -4,20 +4,11 @@ metadata:
   name: cath-crons-display-from-subscriptions
 spec:
   releaseName: cath-crons-display-from-subscriptions
-  interval: 5m
-  install:
-    remediation:
-      retries: 3
-  upgrade:
-    remediation:
-      strategy: uninstall
-      retries: 3
   values:
     job:
       releaseNameOverride: cath-crons-display-from-subscriptions
-      image: hmctsprod.azurecr.io/cath/cath-crons:prod-463fc17-20261029103700 # {"$imagepolicy": "flux-system:cath-crons"}
-      schedule: "0 1 * * *"
-      disableActiveClusterCheck: false
+      image: hmctsprod.azurecr.io/cath/cath-crons:prod-d191cc3-20261127125100 # {"$imagepolicy": "flux-system:cath-crons-display-from-subscriptions"}
+      backoffLimit: 0
       environment:
         SCRIPT_NAME: display-from-subscriptions
   chart:

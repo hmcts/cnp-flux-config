@@ -4,20 +4,11 @@ metadata:
   name: cath-crons-scheduled-list-type-subscriptions
 spec:
   releaseName: cath-crons-scheduled-list-type-subscriptions
-  interval: 5m
-  install:
-    remediation:
-      retries: 3
-  upgrade:
-    remediation:
-      strategy: uninstall
-      retries: 3
   values:
     job:
       releaseNameOverride: cath-crons-scheduled-list-type-subscriptions
-      image: hmctsprod.azurecr.io/cath/cath-crons:prod-463fc17-20261029103700 # {"$imagepolicy": "flux-system:cath-crons"}
-      schedule: "30 10 * * *"
-      disableActiveClusterCheck: false
+      image: hmctsprod.azurecr.io/cath/cath-crons:prod-d191cc3-20261127125100 # {"$imagepolicy": "flux-system:cath-crons-scheduled-list-type-subscriptions"}
+      backoffLimit: 0
       environment:
         SCRIPT_NAME: scheduled-list-type-subscriptions
   chart:
