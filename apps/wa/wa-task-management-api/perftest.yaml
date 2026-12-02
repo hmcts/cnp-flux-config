@@ -8,7 +8,7 @@ spec:
       replicas: 4
       autoscaling:
         enabled: false
-      image: hmctsprod.azurecr.io/wa/task-management-api:prod-83c7471-20261026152106 #{"$imagepolicy": "flux-system:perftest-wa-task-management-api"}
+      image: hmctsprod.azurecr.io/wa/task-management-api:prod-515c80c-20261201120517 #{"$imagepolicy": "flux-system:perftest-wa-task-management-api"}
       memoryLimits: "4096Mi"
       memoryRequests: "2560Mi"
       cpuLimits: "4000m"
@@ -17,6 +17,7 @@ spec:
         LOGGING_LEVEL_UK_GOV_HMCTS: INFO
         REFRESH_FLAG: "2"
         ALLOWED_JURISDICTIONS: wa,ia,sscs,civil,publiclaw,privatelaw,publiclaw,sscs,divorce,employment,st_cic,pcs,probate
-        ALLOWED_CASE_TYPES: asylum,bail,wacasetype,sscs,civil,generalapplication,care_supervision_epo,prlapps,care_supervision_epo,benefit,financialremedycontested,financialremedymvp2,finrem_exceptionrecord,privatelaw_exceptionrecord,et_englandwales,et_scotland,criminalinjuriescompensation,bail,pcs,grantofrepresentation,caveat,willlodgement,standingsearch
+        ALLOWED_CASE_TYPES: asylum,bail,wacasetype,sscs,civil,generalapplication,care_supervision_epo,prlapps,care_supervision_epo,benefit,financialremedycontested,financialremedymvp2,finrem_exceptionrecord,privatelaw_exceptionrecord,et_englandwales,et_scotland,criminalinjuriescompensation,bail,pcs,grantofrepresentation
         RESTART: true
         SPRING_PROFILES_ACTIVE: "replica"
+        WA_S2S_AUTHORIZED_SERVICES: ccd,ccd_data,ccd_gw,ccd_ps,iac,wa_task_management_api,xui_webapp,wa_task_monitor,camunda_bpm,wa_workflow_api,wa_case_event_handler,ccd_case_disposer,civil_service,sscs,et_cos,probate_backend,pcs_api

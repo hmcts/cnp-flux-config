@@ -6,11 +6,11 @@ resources:
   - ../../../apps/kube-system/base/kustomize.yaml
   - ../../../apps/monitoring/base/kustomize.yaml
   - ../../../apps/cnp/base/kustomize.yaml
-  - ../../../apps/apim/base/kustomize.yaml
   - ../../../apps/amp/base/kustomize.yaml
   - ../../../apps/crumble/base/kustomize.yaml
   - ../../../apps/rpe/base/kustomize.yaml
   - ../../../apps/docmosis/base/kustomize.yaml
+  - ../../../apps/docmosis-unified/base/kustomize.yaml
   - ../../../apps/idam/base/kustomize.yaml
   - ../../../apps/labs/base/kustomize.yaml
   - ../../../apps/dtsse-richui/base/kustomize.yaml
@@ -21,6 +21,10 @@ resources:
   - ../../../apps/crime-idam/base/kustomize.yaml
 patches:
   - path: ../../../apps/base/kustomize.yaml
+    target:
+      annotationSelector: hmcts.github.com/kustomize-defaults != disabled
+      kind: Kustomization
+  - path: ../../../apps/base/java4shell-mitigation-patch.yaml
     target:
       annotationSelector: hmcts.github.com/kustomize-defaults != disabled
       kind: Kustomization
