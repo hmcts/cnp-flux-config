@@ -11,8 +11,9 @@ spec:
     applicationPort: 8080
     replicas: 2
     useInterpodAntiAffinity: true
-    readinessPath: /api/ping
-    livenessPath: /api/ping
+    # /api/status reports ready:false (HTTP 500) when Tornado's start-up failed, /api/ping stays 200
+    readinessPath: /api/status
+    livenessPath: /api/status
     ingressSessionAffinity:
       enabled: true
     envFromSecret: docmosis-secret
@@ -32,6 +33,9 @@ spec:
       cpuLimits: "3000m"
   # Templates are read from the environment's storage account (DOCMOSIS_TEMPLATESDIR in docmosis-secret).
   # The workload identity proxy sidecar lets Docmosis authenticate to it with the managed identity.
+  # Dynatrace OneAgent must not be injected into these pods: its cloud-metadata probes to 169.254.169.254 are
+  # intercepted by the proxy sidecar, fail, and are retried in a tight loop that exhausts the pod's connections
+  # to that address, so Tornado's one-off managed-identity token request fails and the pod serves HTTP 500.
   postRenderers:
     - kustomize:
         patches:
@@ -47,6 +51,7 @@ spec:
                   metadata:
                     annotations:
                       azure.workload.identity/inject-proxy-sidecar: "true"
+                      dynatrace.com/inject: "false"
   chart:
     spec:
       chart: base
