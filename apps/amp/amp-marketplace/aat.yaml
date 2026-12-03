@@ -12,8 +12,6 @@ spec:
         ENVIRONMENT_NAME: AAT
         APPLICATIONINSIGHTS_ENABLED: "true"
         APPLICATIONINSIGHTS_CONFIGURATION_FILE: /mnt/secrets/amp-marketplace/app-insights-config
-        # Audit entries go to the AmpAudit_CL table instead of AppTraces (service-api-marketplace docs/AUDIT.md)
-        AUDIT_INGESTION_ENABLED: "true"
         AZURE_TENANT_ID: "531ff96d-0ae9-462a-8d2d-bec7c0b42082"
         APIM_SUBSCRIPTION_ID: "70bea6e3-384f-4cf4-b551-743a78d716cd" # DTS-SPS-STG
         APIM_RESOURCE_GROUP: "rg-sps-platform-aat"
@@ -38,10 +36,6 @@ spec:
             - name: marketplace-POSTGRES-DATABASE
               alias: POSTGRES_DATABASE
             - name: app-insights-config
-            - name: audit-ingestion-endpoint
-              alias: AUDIT_INGESTION_ENDPOINT
-            - name: audit-ingestion-rule-id
-              alias: AUDIT_INGESTION_RULE_ID
         # Admin sign-in (/admin/**) and the amp-client-onboarding credentials that register consumers'
         # applications, managed by hmcts/external-entra-id
         kvspsextidaat:
