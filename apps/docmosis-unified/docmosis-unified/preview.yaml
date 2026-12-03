@@ -9,6 +9,31 @@ spec:
     environment:
       DOCMOSIS_RENDER_USEURL: https://docmosis-unified.preview.platform.hmcts.net
       DOCMOSIS_TORNADO_RENDER_USEURL: https://docmosis-unified.preview.platform.hmcts.net
+  # Preview trial: run the workload identity proxy sidecar as its own uid 1501 (proxy-init only exempts that uid from
+  # the metadata redirect) by moving runAsUser from the pod to the application container, and let Dynatrace inject again.
+  # Replaces the base postRenderers list; fold into the base HelmRelease once proven.
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              kind: Deployment
+            patch: |
+              apiVersion: apps/v1
+              kind: Deployment
+              metadata:
+                name: docmosis-unified-base
+              spec:
+                template:
+                  metadata:
+                    annotations:
+                      azure.workload.identity/inject-proxy-sidecar: "true"
+                  spec:
+                    securityContext:
+                      runAsUser: null
+                    containers:
+                      - name: docmosis-unified-base
+                        securityContext:
+                          runAsUser: 1000
   chart:
     spec:
       chart: base
