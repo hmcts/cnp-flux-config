@@ -9,8 +9,8 @@ spec:
     java:
       ingressHost: amp-try-it-now.demo.platform.hmcts.net
       environment:
-        APPLICATIONINSIGHTS_ENABLED: "false"
-        APPLICATIONINSIGHTS_CONNECTION_STRING: "InstrumentationKey=00000000-0000-0000-0000-000000000000"
+        APPLICATIONINSIGHTS_ENABLED: "true"
+        APPLICATIONINSIGHTS_CONFIGURATION_FILE: /mnt/secrets/amp-try-it-now/app-insights-config
         # Every audience has to be set together: ApiRegistry reads one AUTH_AUDIENCE_<CODE> per
         # registered API and fails startup on a blank one rather than widen what it trusts.
         # AUTH_ISSUER and AUTH_JWKS_URI are deliberately absent - AuthProperties derives both from
@@ -34,3 +34,4 @@ spec:
               alias: POSTGRES_PORT
             - name: try-it-now-POSTGRES-DATABASE
               alias: POSTGRES_DATABASE
+            - name: app-insights-config
