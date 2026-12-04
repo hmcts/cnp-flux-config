@@ -1,0 +1,11 @@
+# In environments with the pcs-bundle-worker release, the bulk print sweep runs there rather than on the API pods,
+# so building packs (fetching and converting every document) does not share heap and CPU with request threads.
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: pcs-api
+spec:
+  values:
+    java:
+      environment:
+        BULK_PRINT_WORKER_ENABLED: "false"
