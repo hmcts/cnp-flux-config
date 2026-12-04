@@ -1,0 +1,69 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: docmosis-unified
+spec:
+  releaseName: docmosis-unified
+  timeout: 10m
+  values:
+    disableTraefikTls: true
+    language: java
+    applicationPort: 8080
+    replicas: 2
+    useInterpodAntiAffinity: true
+    # /api/status reports ready:false (HTTP 500) when Tornado's start-up failed, /api/ping stays 200
+    readinessPath: /api/status
+    livenessPath: /api/status
+    ingressSessionAffinity:
+      enabled: true
+    envFromSecret: docmosis-secret
+    image: hmctsprod.azurecr.io/docmosis/docmosis-unified:prod-67c66d1-20261203170323 #{"$imagepolicy": "flux-system:docmosis-unified"}
+    java:
+      replicas: 2
+      autoscaling:
+        enabled: true
+        maxReplicas: 10
+        cpu:
+          averageUtilization: 50
+        memory:
+          averageUtilization: 50
+      memoryRequests: "3Gi"
+      memoryLimits: "4Gi"
+      cpuRequests: "2000m"
+      cpuLimits: "3000m"
+  # Templates are read from the environment's storage account (DOCMOSIS_TEMPLATESDIR in docmosis-secret).
+  # The workload identity proxy sidecar lets Docmosis authenticate to it with the managed identity.
+  # runAsUser is set on the application container rather than the pod so the injected azwi-proxy sidecar keeps its
+  # own uid 1501, which is the only uid the proxy-init iptables rule exempts from the metadata redirect; with a
+  # pod-level uid the proxy's own forwards (e.g. Dynatrace's metadata probes) loop back into it until the pod's
+  # ports are exhausted and the managed-identity token request fails.
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              kind: Deployment
+            patch: |
+              apiVersion: apps/v1
+              kind: Deployment
+              metadata:
+                name: docmosis-unified-base
+              spec:
+                template:
+                  metadata:
+                    annotations:
+                      azure.workload.identity/inject-proxy-sidecar: "true"
+                  spec:
+                    securityContext:
+                      runAsUser: null
+                    containers:
+                      - name: docmosis-unified-base
+                        securityContext:
+                          runAsUser: 1000
+  chart:
+    spec:
+      chart: base
+      version: 1.2.0
+      sourceRef:
+        kind: HelmRepository
+        name: hmctspublic-oci
+        namespace: flux-system
