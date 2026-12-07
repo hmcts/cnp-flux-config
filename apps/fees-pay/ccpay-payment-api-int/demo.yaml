@@ -8,7 +8,7 @@ spec:
     java:
       image: hmctsprod.azurecr.io/payment/api:pr-2191-7926406-20261207105455 #{"$imagepolicy": "flux-system:demo-int-ccpay-payment-app"}
       environment:
-        DUMMY_RESTART_VAR: true
+        DUMMY_RESTART_VAR: false
         POSTGRES_NAME: postgresqldb2
         TRUSTED_S2S_SERVICE_NAMES: "refunds_api,cmc,cmc_claim_store,probate_frontend,divorce_frontend,ccd_gw,api_gw,finrem_payment_service,ccpay_bubble,jui_webapp,xui_webapp,fpl_case_service,probate_backend,iac,nfdiv_case_api,civil_service,paymentoutcome_web,prl_cos_api,adoption_web,civil_general_applicationsccpay_gw,pcs_api,pt_api"
         RETURNURL_ALLOWED_HOSTNAMES: hmcts.net,gov.uk
@@ -167,5 +167,5 @@ spec:
               alias: PAYMENT_SYSTEM_PASSWORD
             - name: payment-api-idam-client-secret
               alias: PAYMENT_SYSTEM_USER_CLIENT_SECRET
-            - name:  paymentoutcome-s2s-web
+            - name: paymentoutcome-s2s-web
               alias: PAYMENTOUTCOME_S2S_OTP_SECRET
