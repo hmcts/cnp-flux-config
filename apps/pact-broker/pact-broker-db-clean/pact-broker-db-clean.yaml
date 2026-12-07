@@ -4,7 +4,7 @@ metadata:
   name: pact-broker-db-clean
   namespace: pact-broker
 spec:
-  schedule: "15 7 * * 1-5"
+  schedule: "22,32,42,52 7 * * 1-5"
   concurrencyPolicy: Forbid
   startingDeadlineSeconds: 600
   successfulJobsHistoryLimit: 3
@@ -56,7 +56,7 @@ spec:
                 - name: PACT_BROKER_DATABASE_CLEAN_DRY_RUN
                   value: "true"
                 - name: PACT_BROKER_DATABASE_CLEAN_DELETION_LIMIT
-                  value: "100"
+                  value: "1000"
                 - name: PACT_BROKER_DATABASE_CLEAN_KEEP_VERSION_SELECTORS
                   value: '[{"tag": true, "latest": true}, {"branch": true, "latest": true}, {"latest": true}, {"max_age": 90}]'
               resources:
