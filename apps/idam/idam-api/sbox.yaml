@@ -5,6 +5,27 @@ metadata:
   namespace: idam
 spec:
   releaseName: idam-api
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              group: apps
+              version: v1
+              kind: Deployment
+              name: 'idam-api${CLUSTER_FULL_NAME/sbox-00/}'
+            patch: |
+              apiVersion: apps/v1
+              kind: Deployment
+              metadata:
+                name: idam-api
+              spec:
+                template:
+                  spec:
+                    containers:
+                      - name: idam-api
+                        env:
+                          - name: DUMMY_VAR_FOR_RESTART
+                            value: "restart1"
   values:
     java:
       ingressHost: idam-api.sandbox.platform.hmcts.net
