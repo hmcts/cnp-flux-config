@@ -8,3 +8,7 @@ spec:
       environment:
         # Who a ServiceAuthorization token belongs to. Without it every hearings request is a 401.
         S2S_URL: http://rpe-service-auth-provider-aat.service.core-compute-aat.internal
+    importer:
+      # AAT's clusters are stopped overnight and started at 06:11 UK time on weekdays only, so the chart's 05:00 UTC
+      # run is missed on any night the cluster is off. Run once it is up instead.
+      schedule: "0 7 * * 1-5"
