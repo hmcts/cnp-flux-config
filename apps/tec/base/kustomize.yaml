@@ -1,0 +1,13 @@
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: tec
+  namespace: flux-system
+spec:
+  path: ./apps/tec/${ENVIRONMENT}/base
+  postBuild:
+    substitute:
+      NAMESPACE: "tec"
+      WI_NAME: "tec"
+      TEAM_NOTIFICATION_CHANNEL: "tec-help"
+      TEAM_AAD_GROUP_ID: "303d6a3d-290e-4a91-a0b8-e55ea3040221"
