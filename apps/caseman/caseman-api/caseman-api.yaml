@@ -1,0 +1,19 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: caseman-api
+spec:
+  releaseName: caseman-api
+  interval: 5m
+  chart:
+    spec:
+      chart: caseman-api
+      version: "0.1.0"
+      sourceRef:
+        kind: HelmRepository
+        name: hmctsprod-oci
+        namespace: flux-system
+      interval: 1m
+  values:
+    java:
+      image: hmctsprod.azurecr.io/caseman/api:prod-a528aec-20261204135736@sha256:a4bb7e42198f8afb042e2a1d554e2fd71c57cce82ae5bfdb5885e5103fa3298d
