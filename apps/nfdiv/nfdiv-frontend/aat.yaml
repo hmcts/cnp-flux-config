@@ -5,6 +5,7 @@ metadata:
 spec:
   values:
     nodejs:
+      image: hmctsprod.azurecr.io/nfdiv/frontend:pr-5101-d5ea423-20261209075402 #{"$imagepolicy": "flux-system:aat-nfdiv-frontend"}
       autoscaling:
         enabled: true
         minReplicas: 1
@@ -18,3 +19,22 @@ spec:
         GENESYS_BASE_URL: https://apps.euw2.pure.cloud
         GENESYS_ENVIRONMENT: prod-euw2
         GENESYS_KERV_BASE_URL: https://api.hmcts.hs-cx.com/web-availability
+        REDIS_HOST: nfdiv-frontend-aat.uksouth.redis.azure.net
+        REDIS_PORT: 10000
+      keyVaults:
+        nfdiv:
+          resourceGroup: nfdiv
+          secrets:
+            - idam-secret
+            - AppInsightsInstrumentationKey
+            - name: azure-managed-redis-access-key
+              alias: redis-access-key
+            - frontend-secret
+            - os-places-token
+            - idam-systemupdate-username
+            - idam-systemupdate-password
+            - pcq-token-key
+            - genesys-deployment-id
+            - genesys-deployment-id-cy
+            - genesys-api-key
+            - launch-darkly-sdk-key
