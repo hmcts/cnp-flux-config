@@ -15,4 +15,15 @@ spec:
         ET_RETAIN_AND_DISPOSE_MODE: dry-run
         ET_RETAIN_AND_DISPOSE_CRON: "0 0 16 * * *"
         ET_RETAIN_AND_DISPOSE_ZONE: Europe/London
-        ET_RETAIN_AND_DISPOSE_MAX_PCT_AWAITING: "50"
+        SPRING_APPLICATION_JSON: |
+          {
+            "ccd": {
+              "decentralised-runtime": {
+                "retain-and-dispose": {
+                  "maximum-candidate-percentage-by-state": {
+                    "AWAITING_SUBMISSION_TO_HMCTS": 50
+                  }
+                }
+              }
+            }
+          }
