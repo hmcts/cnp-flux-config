@@ -24,6 +24,9 @@ rules:
   - apiGroups: ["networking.k8s.io"]
     resources: ["ingresses"]
     verbs: ["get", "list", "create", "patch", "delete"]
+  - apiGroups: ["batch"]
+    resources: ["jobs"]
+    verbs: ["get", "list", "create", "patch", "delete"]
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
@@ -72,6 +75,8 @@ spec:
               value: cft-${CLUSTER_FULL_NAME}
             - name: VIRTUAL_AGENT_IMAGE
               value: hmctsprod.azurecr.io/dtsse/virtual-agent:prod-a8bd3b6-20261215213540@sha256:4921b5a9e14f8326e834e4fcdfac51cc9d83ab3c89d80873d7723331056fc88d #{"$imagepolicy": "flux-system:dtsse-agent-hub-virtual-agent"}
+            - name: VISUAL_REGRESSION_RUNNER_IMAGE
+              value: hmctsprod.azurecr.io/dtsse/visual-regression-runner:prod-6e2be50-20261211161241@sha256:fdfc23a51fa4cb8f4fd97f75809148ae0330e0657417bd31fd2854eb1d12653a #{"$imagepolicy": "flux-system:dtsse-agent-hub-visual-regression-runner"}
             - name: VIRTUAL_AGENT_HOST_ALIASES
               value: build.hmcts.net=10.10.73.250
           livenessProbe:
