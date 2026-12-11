@@ -1,0 +1,13 @@
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: caseman
+  namespace: flux-system
+spec:
+  path: ./apps/caseman/${ENVIRONMENT}/base
+  postBuild:
+    substitute:
+      NAMESPACE: "caseman"
+      WI_NAME: "caseman"
+      TEAM_NOTIFICATION_CHANNEL: "caseman-builds"
+      TEAM_AAD_GROUP_ID: "fab23dad-104c-4abb-9378-a78b914d36e7"
