@@ -9,8 +9,8 @@ spec:
     java:
       ingressHost: amp-try-it-now.sandbox.platform.hmcts.net
       environment:
-        APPLICATIONINSIGHTS_ENABLED: "false"
-        APPLICATIONINSIGHTS_CONNECTION_STRING: "InstrumentationKey=00000000-0000-0000-0000-000000000000"
+        APPLICATIONINSIGHTS_ENABLED: "true"
+        APPLICATIONINSIGHTS_CONFIGURATION_FILE: /mnt/secrets/amp-try-it-now-sbox/app-insights-config
         # ENTRA. The constraint that held this at SELF_ISSUED was that rcc had no resource app;
         # external-entra-id#36 created amp-api-try-rcc and that is no longer true.
         #
@@ -34,6 +34,8 @@ spec:
         AUTH_AUDIENCE_RCC: "97c20454-55c1-45b0-88cd-268db572f615"
         AUTH_AUDIENCE_PCD: "00ea2b95-8c57-487c-b878-c68ff591f38d"
         AUTH_AUDIENCE_DL: "b8faaf57-466a-4d5d-8a4b-33114575d4e5"
+        AUTH_AUDIENCE_PCR: "0085bb75-4f9c-4d89-a878-3a908e1c5a7d"
+        AUTH_AUDIENCE_HRDS: "db705224-6151-4c4b-8cd1-a34f930cea50"
       keyVaults:
         amp-try-it-now-sbox:
           excludeEnvironmentSuffix: true
@@ -48,3 +50,4 @@ spec:
               alias: POSTGRES_PORT
             - name: try-it-now-POSTGRES-DATABASE
               alias: POSTGRES_DATABASE
+            - name: app-insights-config

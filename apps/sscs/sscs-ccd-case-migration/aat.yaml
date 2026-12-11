@@ -8,12 +8,12 @@ spec:
   values:
     job:
       suspend: false
-      image: hmctsprod.azurecr.io/sscs/ccd-case-migration:prod-29f8ce6-20261020140931 #{"$imagepolicy": "flux-system:aat-sscs-ccd-case-migration"}
+      image: hmctsprod.azurecr.io/sscs/ccd-case-migration:prod-8070058-20261211130551 #{"$imagepolicy": "flux-system:aat-sscs-ccd-case-migration"}
       cpuRequests: "1000m"
       cpuLimits: "2500m"
       memoryRequests: "1024Mi"
       memoryLimits: "4096Mi"
-      schedule: "00 11 20 7 *"
+      schedule: "00 12-17 * * 1-5"
       keyVaults:
         sscs:
           resourceGroup: sscs
@@ -50,11 +50,6 @@ spec:
         IDAM_OIDC_JWK_URL: ${IDAM_OIDC_URL}/o/jwks
         DUMMY_RESTART_VAR: false
         MIGRATION_QUERY_SIZE: 10000
-        MIGRATION_CASE_LIMIT: "50"
+        MIGRATION_CASE_LIMIT: 100
         JAVA_OPTS: -Xmx4G
-        ARCHIVE_OLD_DRAFTS_ENABLED: false
-        READY_TO_LIST_MIGRATION_ENABLED: false
-        VENUE_MIGRATION_ENABLED: false
-        ADD_HEARING_MIGRATION_ENABLED: false
-        AWAITING_CONFIDENTIALITY_REQ_MIGRATION_ENABLED: false
-        RPC_MIGRATION_ENABLED: true
+        MIGRATION_CANCEL_TEST_HEARING_ENABLED: true

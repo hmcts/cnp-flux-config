@@ -6,9 +6,9 @@ spec:
   releaseName: ccpay-payment-api-int
   values:
     java:
-      image: hmctsprod.azurecr.io/payment/api:pr-2191-1908095-20261129112928 #{"$imagepolicy": "flux-system:demo-int-ccpay-payment-app"}
+      image: hmctsprod.azurecr.io/payment/api:pr-2191-73ce3b6-20261211103311 #{"$imagepolicy": "flux-system:demo-int-ccpay-payment-app"}
       environment:
-        DUMMY_RESTART_VAR: true
+        DUMMY_RESTART_VAR: false
         POSTGRES_NAME: postgresqldb2
         TRUSTED_S2S_SERVICE_NAMES: "refunds_api,cmc,cmc_claim_store,probate_frontend,divorce_frontend,ccd_gw,api_gw,finrem_payment_service,ccpay_bubble,jui_webapp,xui_webapp,fpl_case_service,probate_backend,iac,nfdiv_case_api,civil_service,paymentoutcome_web,prl_cos_api,adoption_web,civil_general_applicationsccpay_gw,pcs_api,pt_api"
         RETURNURL_ALLOWED_HOSTNAMES: hmcts.net,gov.uk
@@ -57,6 +57,8 @@ spec:
               alias: gov.pay.auth.key.iac
             - name: gov-pay-keys-adoption
               alias: gov.pay.auth.key.adoption_web
+            - name: gov-pay-keys-pcs
+              alias: gov.pay.auth.key.pcs_api
             - name: gov-pay-keys-prl
               alias: gov.pay.auth.key.prl_cos_api
             - name: liberata-keys-oauth2-client-id
@@ -79,12 +81,8 @@ spec:
               alias: core_case_data.api.url
             - name: app-insights-connection-string
               alias: app-insights-connection-string
-            - name: AppInsightsInstrumentationKey
-              alias: azure.application-insights.instrumentation-key
             - name: card-payments-email-to
               alias: card.payments.email.to
-            - name: pba-cmc-payments-email-to
-              alias: pba.cmc.payments.email.to
             - name: pba-probate-payments-email-to
               alias: pba.probate.payments.email.to
             - name: pba-finrem-payments-email-to
@@ -99,6 +97,8 @@ spec:
               alias: pba.prl.payments.email.to
             - name: pba-iac-payments-email-to
               alias: pba.iac.payments.email.to
+            - name: pba-pcs-payments-email-to
+              alias: pba.pcs.payments.email.to
             - name: launch-darkly-sdk-key
               alias: launch.darkly.sdk.key
             - name: payment-s2s-secret
@@ -161,9 +161,17 @@ spec:
               alias: duplicate.payments.email.to
             - name: service-request-email-to
               alias: service.request.email.to
+            - name: paymentoutcome-s2s-web
+              alias: PAYMENTOUTCOME_S2S_OTP_SECRET
+            - name: liberata-api-realtime-user
+              alias: LIBERATA_API_REALTIME_ACCOUNT_USERNAME
+            - name: liberata-api-realtime-password
+              alias: LIBERATA_API_REALTIME_ACCOUNT_PASSWORD
             - name: payment-system-user
               alias: PAYMENT_SYSTEM_USER
             - name: payment-system-password
               alias: PAYMENT_SYSTEM_PASSWORD
             - name: payment-api-idam-client-secret
               alias: PAYMENT_SYSTEM_USER_CLIENT_SECRET
+            - name: pba-iac-missing-surname-email-to
+              alias: pba.iac.missing.surname.email.to

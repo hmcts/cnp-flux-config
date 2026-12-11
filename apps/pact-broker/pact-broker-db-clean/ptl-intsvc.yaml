@@ -1,0 +1,17 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: pact-broker-db-clean
+  namespace: pact-broker
+spec:
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: pact-broker-db-clean
+              env:
+                - name: PACT_BROKER_DATABASE_HOST
+                  value: cft-pact-broker-ptl.postgres.database.azure.com
+                - name: PACT_BROKER_DATABASE_CLEAN_DRY_RUN
+                  value: "false"
