@@ -5,6 +5,28 @@ Flux v2 config for CFT AKS clusters
 
 Please see [Repo setup](docs/repo-setup.md) for details on how this repo is organized and meant to work.
 
+## Jenkins GitHub Apps
+
+Jenkins GitHub App credentials are configured in [apps/jenkins/jenkins/jenkins.yaml](apps/jenkins/jenkins/jenkins.yaml). App IDs and private-key secrets are supplied through Jenkins/JCasC variables.
+
+| Jenkins credential | Usage |
+| --- | --- |
+| `hmcts-jenkins-cnp` | CNP Jenkins seed checkout and existing Jenkins configuration use |
+| `hmcts-jenkins-cft` | CFT Jenkins sandbox pipeline testing |
+| `hmcts-jenkins-rpe` | Reserved RPE credential; currently unused |
+| `hmcts-jenkins-a-to-c` | HMCTS organisation-folder discovery for repositories A to C |
+| `hmcts-jenkins-d-to-i` | HMCTS organisation-folder discovery for repositories D to I |
+| `hmcts-jenkins-j-to-z` | HMCTS organisation-folder discovery for repositories J to Z |
+| `hmcts-jenkins-a-to-c-2` | Secondary app in the A-to-C GitHub App pool |
+| `hmcts-jenkins-a-to-c-3` | Tertiary app in the A-to-C GitHub App pool |
+| `hmcts-jenkins-d-to-i-2` | Secondary app in the D-to-I GitHub App pool |
+| `hmcts-jenkins-d-to-i-3` | Tertiary app in the D-to-I GitHub App pool |
+| `hmcts-jenkins-j-to-z-2` | Secondary app in the J-to-Z GitHub App pool |
+| `hmcts-jenkins-j-to-z-3` | Tertiary app in the J-to-Z GitHub App pool |
+| `hmcts-jenkins-allowed-branches` | GitHub App used to check allowed Infrastructure library branches |
+| `hmcts-jenkins-tag-verification` | GitHub App used to verify library tags |
+| `hmcts-jenkins-ssh-tf-fallback` | Read-only GitHub App used for SSH-to-HTTPS Terraform module fallback |
+
 ## Adding an app to flux
 
 - All App deployments are managed through `HelmRelease` manifests.
