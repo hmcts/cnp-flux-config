@@ -53,9 +53,68 @@ spec:
             tag: 1.30.9
       JCasC:
         configScripts:
+          sandbox-github-apps: |
+            credentials:
+              system:
+                domainCredentials:
+                  - credentials:
+                      - gitHubApp:
+                          appID: "${hmcts-jenkins-a-to-c-2-appid}"
+                          description: "GitHub APP Key - CNP A to C 2"
+                          id: "hmcts-jenkins-a-to-c-2"
+                          owner: "HMCTS"
+                          privateKey: "${hmcts-jenkins-a-to-c-2-ghapp}"
+                      - gitHubApp:
+                          appID: "${hmcts-jenkins-a-to-c-3-appid}"
+                          description: "GitHub APP Key - CNP A to C 3"
+                          id: "hmcts-jenkins-a-to-c-3"
+                          owner: "HMCTS"
+                          privateKey: "${hmcts-jenkins-a-to-c-3-ghapp}"
+                      - gitHubApp:
+                          appID: "${hmcts-jenkins-d-to-i-2-appid}"
+                          description: "GitHub APP Key - CNP D to I 2"
+                          id: "hmcts-jenkins-d-to-i-2"
+                          owner: "HMCTS"
+                          privateKey: "${hmcts-jenkins-d-to-i-2-ghapp}"
+                      - gitHubApp:
+                          appID: "${hmcts-jenkins-d-to-i-3-appid}"
+                          description: "GitHub APP Key - CNP D to I 3"
+                          id: "hmcts-jenkins-d-to-i-3"
+                          owner: "HMCTS"
+                          privateKey: "${hmcts-jenkins-d-to-i-3-ghapp}"
+                      - gitHubApp:
+                          appID: "${hmcts-jenkins-j-to-z-2-appid}"
+                          description: "GitHub APP Key - CNP J to Z 2"
+                          id: "hmcts-jenkins-j-to-z-2"
+                          owner: "HMCTS"
+                          privateKey: "${hmcts-jenkins-j-to-z-2-ghapp}"
+                      - gitHubApp:
+                          appID: "${hmcts-jenkins-j-to-z-3-appid}"
+                          description: "GitHub APP Key - CNP J to Z 3"
+                          id: "hmcts-jenkins-j-to-z-3"
+                          owner: "HMCTS"
+                          privateKey: "${hmcts-jenkins-j-to-z-3-ghapp}"
+                      - gitHubApp:
+                          appID: "${hmcts-jenkins-allowed-branches-appid}"
+                          description: "GitHub APP Key - CNP allowed branches"
+                          id: "hmcts-jenkins-allowed-branches"
+                          owner: "HMCTS"
+                          privateKey: "${hmcts-jenkins-allowed-branches-ghapp}"
+                      - gitHubApp:
+                          appID: "${hmcts-jenkins-tag-verification-appid}"
+                          description: "GitHub APP Key - CNP tag verification"
+                          id: "hmcts-jenkins-tag-verification"
+                          owner: "HMCTS"
+                          privateKey: "${hmcts-jenkins-tag-verification-ghapp}"
+                      - gitHubApp:
+                          appID: "${hmcts-jenkins-ssh-tf-fallback-appid}"
+                          description: "GitHub APP Key - CNP SSH Terraform fallback"
+                          id: "hmcts-jenkins-ssh-tf-fallback"
+                          owner: "HMCTS"
+                          privateKey: "${hmcts-jenkins-ssh-tf-fallback-ghapp}"
           jobs: |
             jobs:
-              - url: https://raw.githubusercontent.com/hmcts/cnp-jenkins-config/seed-jobs-split/jobdsl/organisations-beta.groovy
+              - url: https://raw.githubusercontent.com/hmcts/cnp-jenkins-config/dtspo-36181-sbox-test-cnp-with-pooled-cred/jobdsl/organisations-beta.groovy
               - script: |
                   ['A-C': '8,11,14,17', 'D-I': '9,12,15,18', 'J-Z': '10,13,16,19'].each { group, hours ->
                     pipelineJob('Seed Job ' + group) {
@@ -76,7 +135,7 @@ spec:
                                 github('hmcts/cnp-jenkins-config')
                                 credentials('hmcts-jenkins-cnp')
                               }
-                              branch('seed-jobs-split')
+                              branch('dtspo-36181-sbox-test-cnp-with-pooled-cred')
                             }
                           }
                           scriptPath('jobdsl/Jenkinsfile_seed')
@@ -103,7 +162,7 @@ spec:
                               github('hmcts/cnp-jenkins-config')
                               credentials('hmcts-jenkins-cnp')
                             }
-                            branch('master')
+                            branch('dtspo-36181-sbox-test-cnp-with-pooled-cred')
                           }
                         }
                         scriptPath('jobdsl/Jenkinsfile_github_app_rate_limits')
