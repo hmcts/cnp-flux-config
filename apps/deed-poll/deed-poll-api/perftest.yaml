@@ -20,5 +20,16 @@ spec:
         # the case list prod has today: change both together when prod goes back to one.
         CCD_LINKING_SWEEP_ENABLED: "true"
         CCD_LINKING_SWEEP_MAX_RECORDS: "10"
+        # Not yet as prod: citizen evidence uploads (deed-poll-api#315), owned staging on with AAT's settings, so the
+        # load tests can exercise them. Prod keeps the chart's default (off) until go-live.
+        DOCUMENT_STAGING_MAX_TOTAL_BYTES: "104857600"
+        DOCUMENT_STAGING_ENABLED: "true"
+        DOCUMENT_STAGING_RECORD_MAX_FILES: "10"
+        DOCUMENT_STAGING_RECORD_MAX_BYTES: "104857600"
+        DOCUMENT_STAGING_RECORD_EXPIRY: "PT24H"
+        DOCUMENT_STAGING_CLEANUP_INTERVAL_MS: "600000"
+        DOCUMENT_STAGING_CLEANUP_ROWS: "100"
+        DOCUMENT_STAGING_CLEANUP_BYTES: "524288000"
+        DOCUMENT_STAGING_CLEANUP_TIME: "PT30S"
         # As prod. Gazette sending stays off (the chart default): perftest must not send to the London Gazette.
         NOTIFY_DOCUMENT_RETENTION_WEEKS: "4"
