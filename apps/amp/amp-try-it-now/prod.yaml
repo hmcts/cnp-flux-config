@@ -10,14 +10,18 @@ spec:
       ingressHost: amp-try-it-now.platform.hmcts.net
       workloadClientID: "15737775-923e-4090-9819-6d9180d303fb"
       environment:
-        APPLICATIONINSIGHTS_ENABLED: "false"
-        APPLICATIONINSIGHTS_CONNECTION_STRING: "InstrumentationKey=00000000-0000-0000-0000-000000000000"
+        APPLICATIONINSIGHTS_ENABLED: "true"
+        APPLICATIONINSIGHTS_CONFIGURATION_FILE: /mnt/secrets/amp-try-it-now/app-insights-config
         AUTH_KEY_SOURCE: "ENTRA"
         AUTH_TENANT_ID: "0d0315f6-3c04-4edb-ac37-b05f580cc122"
         AUTH_AUDIENCE_SLC: "cabebf93-f8bd-42c1-9fd2-0fff1bd13177"
         AUTH_AUDIENCE_RCC: "38852e1f-a8b9-463f-bb9e-73e9c166a1ae"
         AUTH_AUDIENCE_PCD: "d9478881-b17f-40ef-a1b3-57728323430c"
         AUTH_AUDIENCE_DL: "7bffe402-e979-443e-8703-7b5a4e90d5c0"
+        # Placeholder until amp-api-try-pcr exists in prod (hmcts/external-entra-id#88). No token carries
+        # this audience, so pcr calls in prod fail closed; pcr is not published in prod APIM yet.
+        AUTH_AUDIENCE_PCR: "00000000-0000-0000-0000-000000000000"
+        AUTH_AUDIENCE_HRDS: "00000000-0000-0000-0000-000000000000"
       keyVaults:
         amp-try-it-now:
           secrets:
@@ -31,3 +35,4 @@ spec:
               alias: POSTGRES_PORT
             - name: try-it-now-POSTGRES-DATABASE
               alias: POSTGRES_DATABASE
+            - name: app-insights-config

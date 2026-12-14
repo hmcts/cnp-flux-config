@@ -11,6 +11,8 @@ spec:
       workloadClientID: "15737775-923e-4090-9819-6d9180d303fb"
       environment:
         ENVIRONMENT_NAME: PROD
+        APPLICATIONINSIGHTS_ENABLED: "true"
+        APPLICATIONINSIGHTS_CONFIGURATION_FILE: /mnt/secrets/amp-marketplace/app-insights-config
         AZURE_TENANT_ID: "531ff96d-0ae9-462a-8d2d-bec7c0b42082"
         APIM_SUBSCRIPTION_ID: "890625e2-7a8b-445c-81b4-8044a062cef3" # DTS-SPS-PROD
         APIM_RESOURCE_GROUP: "rg-sps-platform-prod"
@@ -35,6 +37,7 @@ spec:
               alias: POSTGRES_DATABASE
             - name: marketplace-NOTIFY-API-KEY
               alias: NOTIFY_API_KEY
+            - name: app-insights-config
         # Entra onboarding credentials (amp-client-onboarding), managed and rotated by hmcts/external-entra-id
         kvspsextidprod:
           excludeEnvironmentSuffix: true

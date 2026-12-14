@@ -1,0 +1,14 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: deed-poll-web
+spec:
+  dependsOn:
+    - name: deed-poll-api
+  values:
+    nodejs:
+      environment:
+        # The chart derives the host, api and S2S URLs from global.environment, but not this: only the pipeline's
+        # preview and AAT templates set it. The app refuses to start without an https public URL
+        # (deed-poll-web src/deployed-configuration.ts), which it gives GOV.UK Pay as the return address.
+        WEB_PUBLIC_URL: https://deed-poll-web.perftest.platform.hmcts.net

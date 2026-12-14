@@ -2,19 +2,20 @@ apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
   name: div-update-dn-pronounced-case
+  namespace: divorce
 spec:
   releaseName: div-update-dn-pronounced-case
   values:
     job:
       schedule: "0 * * * *"
       useInterpodAntiAffinity: true
-      image: hmctsprod.azurecr.io/div/cos:prod-8b674dc-20261117140255 #{"$imagepolicy": "flux-system:div-cos"}
+      image: hmctsprod.azurecr.io/div/cos:prod-272f777-20261207141516 #{"$imagepolicy": "flux-system:div-cos"}
       environment:
         TASK_NAME: MakeCasesEligibleForDATask
   chart:
     spec:
       chart: div-cron
-      version: 0.0.3
+      version: 0.0.5
       sourceRef:
         kind: HelmRepository
         name: hmctsprod-oci

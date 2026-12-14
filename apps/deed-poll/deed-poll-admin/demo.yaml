@@ -3,13 +3,7 @@ kind: HelmRelease
 metadata:
   name: deed-poll-admin
 spec:
+  # Demo follows master like AAT and prod: no image pin, so the image policy in deed-poll-admin.yaml applies. Its IDAM
+  # issuer, redirect URI, api URL and persona-switcher-off all come from the chart's global.environment defaults.
   dependsOn:
     - name: deed-poll-api
-  values:
-    nodejs:
-      image: hmctsprod.azurecr.io/deed-poll/admin:prod-cae6f5b-20260929133321
-      environment:
-        IDAM_ISSUER_URL: https://hmcts-access.demo.platform.hmcts.net/o
-        IDAM_REDIRECT_URI: https://deed-poll-admin.demo.platform.hmcts.net/oauth2/callback
-        DEED_POLL_API_URL: http://deed-poll-api-demo.service.core-compute-demo.internal
-        PERSONA_SWITCHER_ENABLED: "false"
