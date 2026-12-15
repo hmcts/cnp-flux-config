@@ -5,10 +5,10 @@ metadata:
 spec:
   values:
     java:
-      image: hmctsprod.azurecr.io/deed-poll/api:prod-27f3f36-20261002140425
+      # Demo follows master like AAT and prod: no image pin, so the image policy in deed-poll-api.yaml applies.
+      # Everything else comes from the chart, which derives demo's hosts from global.environment. Stated here because
+      # they are decisions rather than defaults: CCD/CDAM are not onboarded in demo, so no linking, and filesystem
+      # documents (DocumentStoreEnvironmentGuard allows demo).
       environment:
-        IDAM_API_ISSUER_URL: https://hmcts-access.demo.platform.hmcts.net/o
-        IDAM_API_AUDIENCES: deed-poll-admin
-        # CCD/CDAM onboarding is separate from the initial admin/API deployment.
         CCD_LINKING_SWEEP_ENABLED: "false"
         DOCUMENT_STORE: filesystem

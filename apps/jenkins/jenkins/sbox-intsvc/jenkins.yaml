@@ -38,6 +38,9 @@ spec:
       secondaryingress:
         hostName: static-sandbox-build.hmcts.net
       containerEnv:
+        # CVE-2026-114938: temporary mitigation until patched JDK images are deployed.
+        - name: JDK_JAVA_OPTIONS
+          value: "-XX:-UseBASE64Intrinsics"
         - name: ENVIRONMENT
           value: "sandbox"
         - name: AZURE_KEYVAULT_URL
@@ -50,64 +53,6 @@ spec:
             tag: 1.30.9
       JCasC:
         configScripts:
-          jobs: |
-            jobs:
-              - url: https://raw.githubusercontent.com/hmcts/cnp-jenkins-config/seed-jobs-split/jobdsl/organisations-beta.groovy
-              - script: |
-                  ['A-C': '8,11,14,17', 'D-I': '9,12,15,18', 'J-Z': '10,13,16,19'].each { group, hours ->
-                    pipelineJob('Seed Job ' + group) {
-                      parameters {
-                        stringParam('ORG_GROUP', group, 'Organisation group to seed')
-                      }
-                      properties {
-                        disableConcurrentBuilds()
-                      }
-                      triggers {
-                        cron('0 ' + hours + ' * * 1-5')
-                      }
-                      definition {
-                        cpsScm {
-                          scm {
-                            git {
-                              remote {
-                                github('hmcts/cnp-jenkins-config')
-                                credentials('hmcts-jenkins-cnp')
-                              }
-                              branch('seed-jobs-split')
-                            }
-                          }
-                          scriptPath('jobdsl/Jenkinsfile_seed')
-                          lightweight(true)
-                        }
-                      }
-                    }
-                  }
-                  pipelineJob('GitHub App Rate Limits') {
-                    properties {
-                      disableConcurrentBuilds()
-                    }
-                    logRotator {
-                      numToKeep(50)
-                    }
-                    triggers {
-                      cron('H/5 * * * *')
-                    }
-                    definition {
-                      cpsScm {
-                        scm {
-                          git {
-                            remote {
-                              github('hmcts/cnp-jenkins-config')
-                              credentials('hmcts-jenkins-cnp')
-                            }
-                            branch('master')
-                          }
-                        }
-                        scriptPath('jobdsl/Jenkinsfile_github_app_rate_limits')
-                        lightweight(true)
-                      }
-                    }
-                  }
           welcome-message: |
             jenkins:
               systemMessage: >-
@@ -140,6 +85,8 @@ spec:
                         value: sandbox
                       - key: JAVA_OPTS
                         value: -Xmx2g -XX:+HeapDumpOnOutOfMemoryError -Dfile.encoding=UTF-8
+                      - key: JDK_JAVA_OPTIONS
+                        value: "-XX:-UseBASE64Intrinsics"
                       - key: GRADLE_OPTS
                         value: -Xmx2g -XX:+HeapDumpOnOutOfMemoryError -Dfile.encoding=UTF-8
                       - key: SANDBOX_AKS_CLUSTER_NAME
@@ -226,8 +173,6 @@ spec:
                     name: "kubernetes"
                     namespace: "jenkins"
                     podLabels:
-                    - key: "aadpodidbinding"
-                      value: "jenkins"
                     - key: "cloud"
                       value: "kubernetes"
                     templates:
@@ -239,6 +184,9 @@ spec:
                         args: "/bin/sh -c cat"
                         command: "/tini --"
                         envVars:
+                        - envVar:
+                            key: "JDK_JAVA_OPTIONS"
+                            value: "-XX:-UseBASE64Intrinsics"
                         - envVar:
                             key: "DOCKER_HOST"
                             value: "tcp://localhost:2376"
@@ -266,6 +214,9 @@ spec:
                         image: "hmctsprod.azurecr.io/jenkins/k8s-agent:00010"
                         command: "jenkins-agent"
                         envVars:
+                        - envVar:
+                            key: "JDK_JAVA_OPTIONS"
+                            value: "-XX:-UseBASE64Intrinsics"
                         - envVar:
                             key: "DOCKER_HOST"
                             value: "tcp://localhost:2376"

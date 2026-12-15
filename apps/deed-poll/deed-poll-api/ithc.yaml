@@ -17,6 +17,14 @@ spec:
         # refuses an upload for a record with no CCD case, so each record takes uploads only once the sweep above
         # has linked it. No documents were seeded, so no filesystem files are stranded.
         DOCUMENT_STORE: cdam
-        # 100 MiB for durable generated-deed preparation, as in AAT; owned staging stays off.
+        # 100 MiB for durable generated-deed preparation, as in AAT.
         DOCUMENT_STAGING_MAX_TOTAL_BYTES: "104857600"
-        DOCUMENT_STAGING_ENABLED: "false"
+        # Citizen evidence uploads, as in AAT (deed-poll-api#315): owned staging on, the same settings.
+        DOCUMENT_STAGING_ENABLED: "true"
+        DOCUMENT_STAGING_RECORD_MAX_FILES: "10"
+        DOCUMENT_STAGING_RECORD_MAX_BYTES: "104857600"
+        DOCUMENT_STAGING_RECORD_EXPIRY: "PT24H"
+        DOCUMENT_STAGING_CLEANUP_INTERVAL_MS: "600000"
+        DOCUMENT_STAGING_CLEANUP_ROWS: "100"
+        DOCUMENT_STAGING_CLEANUP_BYTES: "524288000"
+        DOCUMENT_STAGING_CLEANUP_TIME: "PT30S"

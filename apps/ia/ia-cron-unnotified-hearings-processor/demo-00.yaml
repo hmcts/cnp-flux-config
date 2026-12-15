@@ -6,12 +6,12 @@ spec:
   releaseName: ia-cron-unnotified-hearings-processor
   values:
     job:
-      schedule: "7 15,06 * * 1-5"
+      schedule: "52 16,06 * * 1-5"
       cpuRequests: "1000m"
       cpuLimits: "2500m"
       memoryRequests: "1024Mi"
       memoryLimits: "2048Mi"
-      image: hmctsprod.azurecr.io/ia/hearings-api:prod-8494af5-20261106083209 #{"$imagepolicy": "flux-system:demo-ia-cron-unnotified-hearings-processor"}
+      image: hmctsprod.azurecr.io/ia/hearings-api:prod-3d9c1e6-20261209020801 #{"$imagepolicy": "flux-system:demo-ia-cron-unnotified-hearings-processor"}
       environment:
         HEARINGS_API_URL: "https://ia-hearings-api-demo.service.core-compute-demo.internal"
         CCD_URL: "http://ccd-data-store-api-demo.service.core-compute-demo.internal"
@@ -32,6 +32,7 @@ spec:
         HMC_HEARINGS_TOPIC_POLICY_NAME: SendAndListenSharedAccessKey
         TASK_NAME: UnNotifiedHearingsProcessor
         LOCATION_REF_DATA_URL: "http://rd-location-ref-api-demo.service.core-compute-demo.internal"
+        RESTART: 'Y'
     global:
       jobKind: CronJob
       enableKeyVaults: true

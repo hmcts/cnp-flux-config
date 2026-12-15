@@ -1,0 +1,16 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: fact-admin-legacy
+spec:
+  values:
+    nodejs:
+      ingressHost: admin-legacy.find-court-tribunal.service.gov.uk
+      environment:
+        IDAM_API_URL: https://idam-api.platform.hmcts.net/o/token
+        IDAM_WEB_URL: https://hmcts-access.service.gov.uk/o
+        IDAM_USER_DASHBOARD_URL: https://idam-user-dashboard.platform.hmcts.net
+        OAUTH_CLIENT_REDIRECT: https://admin-legacy.find-court-tribunal.service.gov.uk
+        FRONTEND_URL: https://legacy.find-court-tribunal.service.gov.uk
+        HMCTS_ACCESS_URL: https://hmcts-access.platform.hmcts.net
+        NEW_ADMIN_URL: "https://admin.find-court-tribunal.service.gov.uk"
