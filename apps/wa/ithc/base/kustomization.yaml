@@ -17,7 +17,14 @@ patches:
   - path: ../../identity/ithc.yaml
   - path: ../../wa-case-event-handler/ithc.yaml
   - path: ../../wa-task-monitor/ithc.yaml
-  - path: ../../wa-task-management-api/ithc.yaml
+  # Temporarily exclude the inherited HelmRelease in ITHC.
+  # - path: ../../wa-task-management-api/ithc.yaml
+  - patch: |-
+      $patch: delete
+      apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      metadata:
+        name: wa-task-management-api
   - path: ../../wa-workflow-api/ithc.yaml
   - path: ../../wa-reporting-frontend/ithc.yaml
   - path: ../../serviceaccount/ithc.yaml
