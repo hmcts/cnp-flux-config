@@ -1,0 +1,17 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: ctam-jomockapi
+spec:
+  releaseName: ctam-jomockapi
+  values:
+    java:
+      image: hmctsprod.azurecr.io/ctam/jomockapi:prod-adb8316-20261214144014 # {"$imagepolicy": "flux-system:ctam-jomockapi"}
+  chart:
+    spec:
+      chart: ./stable/ctam-jomockapi
+      sourceRef:
+        kind: GitRepository
+        name: hmcts-charts
+        namespace: flux-system
+      interval: 1m
