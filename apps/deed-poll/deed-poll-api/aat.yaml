@@ -56,6 +56,20 @@ spec:
         # AAT test documents must survive API pod replacement and be shared across replicas.
         # Existing Local test documents must be re-uploaded; this does not migrate their files.
         DOCUMENT_STORE: cdam
-        # 100 MiB AAT capacity for durable generated-deed preparation; owned staging stays off.
+        # 100 MiB AAT capacity for durable generated-deed preparation.
         DOCUMENT_STAGING_MAX_TOTAL_BYTES: "104857600"
-        DOCUMENT_STAGING_ENABLED: "false"
+        # Citizen evidence uploads (deed-poll-api#315, docs/CITIZEN-DOCUMENTS.md): owned staging on. The citizen byte
+        # limits come from the chart. Start-up fails unless every setting below is set and positive; the record limits
+        # are not used by citizen drafts. Off again by setting "false": the document routes then answer 503.
+        DOCUMENT_STAGING_ENABLED: "true"
+        DOCUMENT_STAGING_RECORD_MAX_FILES: "10"
+        DOCUMENT_STAGING_RECORD_MAX_BYTES: "104857600"
+        DOCUMENT_STAGING_RECORD_EXPIRY: "PT24H"
+        DOCUMENT_STAGING_CLEANUP_INTERVAL_MS: "600000"
+        DOCUMENT_STAGING_CLEANUP_ROWS: "100"
+        DOCUMENT_STAGING_CLEANUP_BYTES: "524288000"
+        DOCUMENT_STAGING_CLEANUP_TIME: "PT30S"
+        # London Gazette sending (deed-poll-api docs/GAZETTE-RECOVERY.md). The chart keeps it off everywhere; on in AAT
+        # for the controlled test of all three variants before prod (Steve, 2026-12-02). Off again by setting "false":
+        # admitted requests stay readable and recovery runs either way.
+        GAZETTE_ENABLED: "true"

@@ -73,8 +73,9 @@ spec:
               alias: FACT_TENANT_ID
             - name: fact-data-api-client-id
               alias: FACT_DATA_API_CLIENT_ID
-      image: hmctsprod.azurecr.io/cmc/claim-store:prod-1c4cda3-20261123074738 #{"$imagepolicy": "flux-system:cmc-claim-store"}
+      image: hmctsprod.azurecr.io/cmc/claim-store:pr-3544-5fffe72-20261215143246 #{"$imagepolicy": "flux-system:demo-cmc-claim-store"}
       environment:
+        COURT_FINDER_API_URL: https://cft-api-mgmt.demo.platform.hmcts.net/fact
         CLAIM_STORE_TEST_SUPPORT_ENABLED: true
         FEATURE_TOGGLES_SAVE_CLAIM_STATE_ENABLED: true
         FEATURE_TOGGLES_STAFF_EMAILS_ENABLED: false
@@ -105,6 +106,6 @@ spec:
         REFRESH_PODS: true
         FEATURE_TOGGLES_BREATHING_SPACE: true
         FEATURE_TOGGLES_SECURE_DOC_STORE_ENABLED: true
-        TRIGGER_DEPLOY: trigger2
+        TRIGGER_DEPLOY: trigger1
         FEATURE_CREATE_CLAIM: true
         REFERENCE_DATABASE_MIGRATION: false

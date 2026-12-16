@@ -6,7 +6,7 @@ metadata:
 spec:
   values:
     java:
-      image: hmctsprod.azurecr.io/civil/service:pr-8676-1ae6818-20261124100729 #{"$imagepolicy": "flux-system:aat-civil-service"}
+      image: hmctsprod.azurecr.io/civil/service:prod-4c0c1d0-20261216181606 #{"$imagepolicy": "flux-system:civil-service"}
       keyVaults:
         civil:
           resourceGroup: civil
@@ -84,4 +84,4 @@ spec:
         CIVIL_CCD_DATA_MIGRATION_CRON: "0 */10 * * * *" # every 10mins, 24/7 (db lock prevents parallel running)
         CCD_DATA_MIGRATION_EVENT_ID_WINDOW_SIZE: "100000" # dense Civil windows exceed the 10m statement timeout at 1M
         CCD_DATA_MIGRATION_STATEMENT_TIMEOUT: 30m
-        SCHEDULER_ACTIVE_SCHEDULERS: JudgementBuffer,ExpiredDraftStore
+        SCHEDULER_ACTIVE_SCHEDULERS: JudgementBuffer,ExpiredDraftStore,RequestForReconsiderationNotification,FullAdmitPayImmediatelyNoPaymentFromDefendant,ClaimDetailsNotificationDeadline,CaseDismissed,GADocUploadNotifyScheduler,TrialReadyNotification
