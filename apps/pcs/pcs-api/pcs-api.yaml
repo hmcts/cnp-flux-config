@@ -9,6 +9,8 @@ spec:
       replicas: 2
       image: hmctsprod.azurecr.io/pcs/api:prod-90530c6-20261216200449 #{"$imagepolicy": "flux-system:pcs-api"}
       environment:
+        # Bulk print runs on pcs-bundle-worker. Set "true" in any environment without that release.
+        BULK_PRINT_WORKER_ENABLED: "false"
         RESTART: "true"
   chart:
     spec:
