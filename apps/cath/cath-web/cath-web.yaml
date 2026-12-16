@@ -5,6 +5,9 @@ metadata:
 spec:
   releaseName: cath-web
   interval: 5m
+  # Pods wait up to 2 minutes for Key Vault secrets added in the same release (cath-service#1880),
+  # and the secrets driver only re-syncs every 5 minutes; the 5m default would trigger the uninstall remediation
+  timeout: 15m
   install:
     remediation:
       retries: 3
