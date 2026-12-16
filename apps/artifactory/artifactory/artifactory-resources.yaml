@@ -1,0 +1,66 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: artifactory-oss
+  namespace: artifactory
+spec:
+  values:
+    artifactory:
+      # DTSPO-37253: without requests the pod is BestEffort, so it is scheduled onto full nodes and is the first
+      # to be starved. Requests only (no limits) so JVM heap sizing, which derives from container limits, is unchanged.
+      artifactory:
+        resources:
+          requests:
+            cpu: 500m
+            memory: 2Gi
+        # Never share a node with the Jenkins controller, which requests 28Gi of memory.
+        affinity:
+          podAntiAffinity:
+            requiredDuringSchedulingIgnoredDuringExecution:
+              - topologyKey: kubernetes.io/hostname
+                namespaces:
+                  - jenkins
+                labelSelector:
+                  matchLabels:
+                    app.kubernetes.io/name: jenkins
+                    app.kubernetes.io/component: jenkins-controller
+      access:
+        resources:
+          requests:
+            cpu: 100m
+            memory: 1Gi
+      jfconfig:
+        resources:
+          requests:
+            cpu: 50m
+            memory: 512Mi
+      topology:
+        resources:
+          requests:
+            cpu: 50m
+            memory: 512Mi
+      frontend:
+        resources:
+          requests:
+            cpu: 50m
+            memory: 256Mi
+      router:
+        resources:
+          requests:
+            cpu: 50m
+            memory: 128Mi
+      metadata:
+        resources:
+          requests:
+            cpu: 50m
+            memory: 128Mi
+      event:
+        resources:
+          requests:
+            cpu: 25m
+            memory: 64Mi
+      observability:
+        resources:
+          requests:
+            cpu: 25m
+            memory: 64Mi
