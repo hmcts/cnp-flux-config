@@ -68,9 +68,9 @@ spec:
                       - key: PTL_AKS_RESOURCE_GROUP
                         value: cft-ptl-00-rg
                       - key: AAT_AKS_CLUSTER_NAME
-                        value: cft-aat-01-aks
+                        value: cft-aat-00-aks
                       - key: AAT_AKS_RESOURCE_GROUP
-                        value: cft-aat-01-rg
+                        value: cft-aat-00-rg
                       - key: PREVIEW_AKS_CLUSTER_NAME
                         value : cft-preview-01-aks
                       - key : PREVIEW_AKS_RESOURCE_GROUP
@@ -407,6 +407,24 @@ spec:
                     name: PT
                     recurse: true
                     title: Property Tribunal Dashboard
+                - buildMonitor:
+                    includeRegex: >-
+                      .*
+                    name: Common_dashboard
+                    recurse: true
+                    title: Common Dashboard
+                - buildMonitor:
+                    includeRegex: >-
+                      ^HMCTS_(\w_to_\w)(?!.*Nightly).*\/(?!.*ccd-case-disposer|.*ccd-case-migration-starter|.*ccd-elasticsearch-app|.*hmc-admin-ui)(ccd.*|aac.*|cpo.*|hmc-.*|ts.*)\/master
+                    name: CFT Common Master
+                    recurse: true
+                    title: CFT Common Master Builds Dashboard
+                - buildMonitor:
+                    includeRegex: >-
+                      ^HMCTS.*\/(.*ccd-user-profile-api.*PR-399|.*ccd-definition-store-api.*PR-575|.*ccd-data-store-api.*PR-1260)
+                    name: CFT Common Dev
+                    recurse: true
+                    title: CFT Common Dev Builds Dashboard
           location: |
             unclassified:
               location:

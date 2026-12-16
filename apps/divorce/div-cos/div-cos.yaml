@@ -10,7 +10,7 @@ spec:
       replicas: 2
       memoryRequests: "1.5Gi"
       useInterpodAntiAffinity: true
-      image: hmctsprod.azurecr.io/div/cos:prod-272f777-20261207141516 #{"$imagepolicy": "flux-system:div-cos"}
+      image: hmctsprod.azurecr.io/div/cos:prod-79f683f-20261214163525 #{"$imagepolicy": "flux-system:div-cos"}
       keyVaults:
         div:
           secrets:
@@ -34,8 +34,6 @@ spec:
               alias: IDAM_CASEWORKER_PASSWORD
             - name: uk-gov-notify-api-key
               alias: UK_GOV_NOTIFY_API_KEY
-            - name: cos-POSTGRES-PASS-V14
-              alias: DIV_SCHEDULER_DB_PASSWORD
             - name: AppInsightsInstrumentationKey
               alias: azure.application-insights.instrumentation-key
             - name: app-insights-connection-string
@@ -56,15 +54,10 @@ spec:
         FEATURE_BAILIFF_JOURNEY: true
         FEATURE_USE_USER_TOKEN: true
         PBA_USING_CASE_TYPE: false
-        SCHEDULER_SEND_UPDATED_CASES_TO_ROBOTICS_ENABLED: true
         BULKACTION_MINCASES: 2
         DATAEXTRACTION_STATUS_DA_EMAILTO: da_data_extraction@sharklasers.com
         DATAEXTRACTION_STATUS_DN_EMAILTO: dn_data_extraction@sharklasers.com
         DATAEXTRACTION_STATUS_AOS_EMAILTO: aos_data_extraction@sharklasers.com
-        DIV_SCHEDULER_DB_USER_NAME: "pgadmin"
-        SCHEDULER_ENABLED: true
-        SCHEDULER_SEND_UPDATED_CASES_TO_ROBOTICS_CRON: "0 0 4 ? * * *"
-        SCHEDULER_MAKE_ELIGIBLE_CASES_AOS_OVERDUE_ENABLED: true
         FV2-base: trigger3
   chart:
     spec:
