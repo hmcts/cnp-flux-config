@@ -1,0 +1,10 @@
+# Only apply where pcs-bundle-worker runs the bulk print sweep.
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: pcs-api
+spec:
+  values:
+    java:
+      environment:
+        BULK_PRINT_WORKER_ENABLED: "false"
