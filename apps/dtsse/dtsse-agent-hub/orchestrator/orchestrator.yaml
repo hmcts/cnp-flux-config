@@ -24,6 +24,9 @@ rules:
   - apiGroups: ["networking.k8s.io"]
     resources: ["ingresses"]
     verbs: ["get", "list", "create", "patch", "delete"]
+  - apiGroups: ["batch"]
+    resources: ["jobs"]
+    verbs: ["get", "list", "create", "patch", "delete"]
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
@@ -65,13 +68,15 @@ spec:
           type: RuntimeDefault
       containers:
         - name: orchestrator
-          image: hmctsprod.azurecr.io/dtsse/agent-hub:prod-101ef59-20261216150447 #{"$imagepolicy": "flux-system:dtsse-agent-hub"}
+          image: hmctsprod.azurecr.io/dtsse/agent-hub:prod-e84a88e-20261217165130 #{"$imagepolicy": "flux-system:dtsse-agent-hub"}
           command: ["node", "dist/cli/orchestrator.js"]
           env:
             - name: ORCHESTRATOR_CLUSTER
               value: cft-${CLUSTER_FULL_NAME}
             - name: VIRTUAL_AGENT_IMAGE
-              value: hmctsprod.azurecr.io/dtsse/virtual-agent:prod-101ef59-20261216150841@sha256:7be6e76bdaab160a22d1f457a4bcc2f5f5d362dda282a023168e4b350ccbf4ed #{"$imagepolicy": "flux-system:dtsse-agent-hub-virtual-agent"}
+              value: hmctsprod.azurecr.io/dtsse/virtual-agent:prod-8fbe81e-20261217104551@sha256:59a13080ca67baf02cade25a4b0ce5d7494844b1b58d1d5b68778fe63d25d7c3 #{"$imagepolicy": "flux-system:dtsse-agent-hub-virtual-agent"}
+            - name: VISUAL_REGRESSION_RUNNER_IMAGE
+              value: hmctsprod.azurecr.io/dtsse/visual-regression-runner:prod-e84a88e-20261217165144@sha256:a4fb90a72652f7a1b98f9745dab01dbb8637e85194131f69a77beee28cc35672 #{"$imagepolicy": "flux-system:dtsse-agent-hub-visual-regression-runner"}
             - name: VIRTUAL_AGENT_HOST_ALIASES
               value: build.hmcts.net=10.10.73.250
           livenessProbe:
