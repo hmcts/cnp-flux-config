@@ -1,0 +1,20 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: divsearch-case-api
+spec:
+  releaseName: divsearch-case-api
+  interval: 5m
+  # Resume once Jenkins has published the chart and Flux has selected a promoted image.
+  suspend: true
+  values:
+    java:
+      image: hmctsprod.azurecr.io/divsearch/case-api:prod-0000000-19700101000000 # {"$imagepolicy": "flux-system:divsearch-case-api"}
+  chart:
+    spec:
+      chart: ./stable/divsearch-case-api
+      sourceRef:
+        kind: GitRepository
+        name: hmcts-charts
+        namespace: flux-system
+      interval: 1m
