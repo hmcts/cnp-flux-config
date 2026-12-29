@@ -1,0 +1,98 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: dtsse-agent-hub-orchestrator
+  namespace: ${NAMESPACE}
+  annotations:
+    azure.workload.identity/client-id: "3f8d011c-c955-405a-b348-53a961b85b4b"
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: dtsse-agent-hub-orchestrator
+  namespace: ${NAMESPACE}
+rules:
+  - apiGroups: ["apps"]
+    resources: ["statefulsets"]
+    verbs: ["get", "list", "create", "patch", "delete"]
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list"]
+  - apiGroups: [""]
+    resources: ["services"]
+    verbs: ["get", "list", "create", "patch", "delete"]
+  - apiGroups: ["networking.k8s.io"]
+    resources: ["ingresses"]
+    verbs: ["get", "list", "create", "patch", "delete"]
+  - apiGroups: ["batch"]
+    resources: ["jobs"]
+    verbs: ["get", "list", "create", "patch", "delete"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: dtsse-agent-hub-orchestrator
+  namespace: ${NAMESPACE}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: dtsse-agent-hub-orchestrator
+subjects:
+  - kind: ServiceAccount
+    name: dtsse-agent-hub-orchestrator
+    namespace: ${NAMESPACE}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dtsse-agent-hub-orchestrator
+  namespace: ${NAMESPACE}
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: dtsse-agent-hub-orchestrator
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: dtsse-agent-hub-orchestrator
+        azure.workload.identity/use: "true"
+    spec:
+      serviceAccountName: dtsse-agent-hub-orchestrator
+      securityContext:
+        runAsUser: 1000
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: orchestrator
+          image: hmctsprod.azurecr.io/dtsse/agent-hub:prod-e84a88e-20261217165130 #{"$imagepolicy": "flux-system:dtsse-agent-hub"}
+          command: ["node", "dist/cli/orchestrator.js"]
+          env:
+            - name: ORCHESTRATOR_CLUSTER
+              value: cft-${CLUSTER_FULL_NAME}
+            - name: VIRTUAL_AGENT_IMAGE
+              value: hmctsprod.azurecr.io/dtsse/virtual-agent:prod-8fbe81e-20261217104551@sha256:59a13080ca67baf02cade25a4b0ce5d7494844b1b58d1d5b68778fe63d25d7c3 #{"$imagepolicy": "flux-system:dtsse-agent-hub-virtual-agent"}
+            - name: VISUAL_REGRESSION_RUNNER_IMAGE
+              value: hmctsprod.azurecr.io/dtsse/visual-regression-runner:prod-e84a88e-20261217165144@sha256:a4fb90a72652f7a1b98f9745dab01dbb8637e85194131f69a77beee28cc35672 #{"$imagepolicy": "flux-system:dtsse-agent-hub-visual-regression-runner"}
+            - name: VIRTUAL_AGENT_HOST_ALIASES
+              value: build.hmcts.net=10.10.73.250
+          livenessProbe:
+            httpGet:
+              path: /health/liveness
+              port: 8080
+            periodSeconds: 30
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]

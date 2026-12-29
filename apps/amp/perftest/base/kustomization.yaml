@@ -1,0 +1,13 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+  - ../../../rbac/nonprod-role.yaml
+  - ../../../base/slack-provider/perftest
+  - ../../../base/docker-registry/perftest
+namespace: amp
+patches:
+  - path: ../../serviceaccount/perftest.yaml
+  - path: ../../amp-try-it-now/perftest.yaml
+  - path: ../../amp-marketplace/perftest.yaml
+  - path: ../../amp-marketplace-web/perftest.yaml

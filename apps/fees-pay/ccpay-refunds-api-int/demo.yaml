@@ -6,14 +6,15 @@ spec:
   values:
     java:
       replicas: 1
-      image: hmctsprod.azurecr.io/ccpay/refunds-api:prod-cff62b0-20260918224656 #{"$imagepolicy": "flux-system:demo-int-ccpay-refunds-api"}
+      image: hmctsprod.azurecr.io/ccpay/refunds-api:prod-850b10b-20261223205247 #{"$imagepolicy": "flux-system:demo-int-ccpay-refunds-api"}
       environment:
-        DUMMY_VARIABLE: true
+        DUMMY_VARIABLE: false
         POSTGRES_NAME: postgresqldb2
         LIBERATA_BASE_URL: "https://lascustomerportaluat.liberata.com"
         PAYMENT_API_URL: "http://payment-api-int-{{ .Values.global.environment }}.service.core-compute-{{ .Values.global.environment }}.internal"
         NOTIFICATION_API_URL: "http://ccpay-notifications-service-int-{{ .Values.global.environment }}.service.core-compute-{{ .Values.global.environment }}.internal"
         REFUND_SERVICE_ACCOUNT_REDIRECT_URI: "http://ccpay-refunds-api-int-{{ .Values.global.environment }}.service.core-compute-{{ .Values.global.environment }}.internal/oauth2/callback"
+        S2S_AUTHORISED_SERVICES: "payment_app,ccpay_bubble,api_gw,ccd_gw,xui_webapp,ccpay_gw,pcs_api,pt_api"
       keyVaults:
         "ccpay":
           resourceGroup: ccpay

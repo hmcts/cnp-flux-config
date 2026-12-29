@@ -1,0 +1,9 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: deed-poll-admin
+spec:
+  # Demo follows master like AAT and prod: no image pin, so the image policy in deed-poll-admin.yaml applies. Its IDAM
+  # issuer, redirect URI, api URL and persona-switcher-off all come from the chart's global.environment defaults.
+  dependsOn:
+    - name: deed-poll-api

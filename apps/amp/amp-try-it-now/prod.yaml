@@ -1,0 +1,36 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: amp-try-it-now
+spec:
+  values:
+    global:
+      enableKeyVaults: true
+    java:
+      ingressHost: amp-try-it-now.platform.hmcts.net
+      workloadClientID: "15737775-923e-4090-9819-6d9180d303fb"
+      environment:
+        APPLICATIONINSIGHTS_ENABLED: "true"
+        APPLICATIONINSIGHTS_CONFIGURATION_FILE: /mnt/secrets/amp-try-it-now/app-insights-config
+        AUTH_KEY_SOURCE: "ENTRA"
+        AUTH_TENANT_ID: "0d0315f6-3c04-4edb-ac37-b05f580cc122"
+        AUTH_AUDIENCE_SLC: "cabebf93-f8bd-42c1-9fd2-0fff1bd13177"
+        AUTH_AUDIENCE_RCC: "38852e1f-a8b9-463f-bb9e-73e9c166a1ae"
+        AUTH_AUDIENCE_PCD: "d9478881-b17f-40ef-a1b3-57728323430c"
+        AUTH_AUDIENCE_DL: "7bffe402-e979-443e-8703-7b5a4e90d5c0"
+        AUTH_AUDIENCE_PCR: "a6fed862-1d57-4d1c-adb1-fa6aaabf564a"
+        AUTH_AUDIENCE_HRDS: "b2f18447-0e80-4361-8522-54c202419912"
+      keyVaults:
+        amp-try-it-now:
+          secrets:
+            - name: try-it-now-POSTGRES-USER
+              alias: POSTGRES_USER
+            - name: try-it-now-POSTGRES-PASS
+              alias: POSTGRES_PASS
+            - name: try-it-now-POSTGRES-HOST
+              alias: POSTGRES_HOST
+            - name: try-it-now-POSTGRES-PORT
+              alias: POSTGRES_PORT
+            - name: try-it-now-POSTGRES-DATABASE
+              alias: POSTGRES_DATABASE
+            - name: app-insights-config

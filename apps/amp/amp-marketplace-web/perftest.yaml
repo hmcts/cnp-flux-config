@@ -1,0 +1,30 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: amp-marketplace-web
+spec:
+  values:
+    nodejs:
+      ingressHost: amp-marketplace-web.perftest.platform.hmcts.net
+      workloadClientID: "305d5162-bd99-4d92-ac10-2de722fb1e94"
+      keyVaults:
+        amp-marketplace:
+          secrets:
+            - name: marketplace-web-redis-host
+              alias: REDIS_HOST
+            - name: marketplace-web-redis-port
+              alias: REDIS_PORT
+            - name: marketplace-web-redis-access-key
+              alias: REDIS_KEY
+            - name: marketplace-web-session-secret
+              alias: SESSION_SECRET
+            - name: app-insights-connection-string
+              alias: APP_INSIGHTS_CONNECTION_STRING
+            # Entra sign-in credentials, copied from the stg External ID vault (kvspsextidaat).
+            # Re-copy when hmcts/external-entra-id rotates the secret.
+            - name: entra-app-web-api-marketplace-client-id
+              alias: ENTRA_CLIENT_ID
+            - name: entra-app-web-api-marketplace-secret
+              alias: ENTRA_CLIENT_SECRET
+            - name: entra-tenant-id
+              alias: ENTRA_TENANT_ID
