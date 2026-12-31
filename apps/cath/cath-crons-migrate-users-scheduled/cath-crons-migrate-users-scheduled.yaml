@@ -1,0 +1,62 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: cath-crons-migrate-users-scheduled
+spec:
+  releaseName: cath-crons-migrate-users-scheduled
+  values:
+    job:
+      releaseNameOverride: cath-crons-migrate-users-scheduled
+      image: hmctsprod.azurecr.io/cath/cath-crons:prod-2a5199b-20261208153244 # {"$imagepolicy": "flux-system:cath-crons-migrate-users-scheduled"}
+      # The chart default of 3600 is too short for a catch-up window after missed runs
+      activeDeadlineSeconds: 21600
+      environment:
+        SCRIPT_NAME: migrate-users-scheduled
+        MIGRATION_USER_SOURCE: 'http'
+        PIP_ACCOUNT_MANAGEMENT_URL: 'https://pip-account-management.{{ if ne .Values.global.environment `prod` }}{{ get (dict `aat` `staging` `perftest` `test`) .Values.global.environment | default .Values.global.environment }}.{{ end }}platform.hmcts.net'
+      keyVaults:
+        cath:
+          # Helm replaces lists, so this restates every secret in the cath-crons chart plus the PIP ones.
+          # The aliases are required: they become the mounted file names, and so the env var names.
+          secrets:
+            - name: app-insights-connection-string
+              alias: APPLICATION_INSIGHTS_CONNECTION_STRING
+            - name: postgres-url
+              alias: DATABASE_URL
+            - name: govuk-notify-api-key
+              alias: GOVUK_NOTIFY_API_KEY
+            - name: pip-team-email
+              alias: MEDIA_APPLICATION_REPORT_RECIPIENT_EMAIL
+            - name: managed-redis-url
+              alias: REDIS_URL
+            - name: b2c-tenant-id
+              alias: AZURE_B2C_TENANT_ID
+            - name: b2c-<ENV>-graph-client-id
+              alias: B2C_GRAPH_CLIENT_ID
+            - name: b2c-<ENV>-graph-client-secret
+              alias: B2C_GRAPH_CLIENT_SECRET
+            - name: storageaccount-connection-string
+              alias: AZURE_STORAGE_CONNECTION_STRING
+            - name: storageaccount-name
+              alias: AZURE_STORAGE_ACCOUNT_NAME
+            - name: auto-pip-<ENV>-courtel-api
+              alias: COURTEL_API_URL
+            - name: courtel-certificate
+              alias: COURTEL_CERTIFICATE
+            - name: app-tenant-id
+              alias: AZURE_TENANT_ID
+            - name: pip-frontend-id
+              alias: PIP_API_CLIENT_ID
+            - name: pip-frontend-pwd
+              alias: PIP_API_CLIENT_SECRET
+            - name: pip-account-management-scope
+              alias: PIP_ACCOUNT_MANAGEMENT_SCOPE
+  chart:
+    spec:
+      chart: cath-crons
+      version: ">=0.1.0-0"
+      sourceRef:
+        kind: HelmRepository
+        name: hmctsprod-oci
+        namespace: flux-system
+      interval: 1m
