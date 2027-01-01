@@ -22,6 +22,16 @@ spec:
         # Entra sign-in: the tenant and AAT's app registration (pvp-aat), whose tokens the API accepts. Not secrets.
         PVP_ENTRA_TENANT_ID: "531ff96d-0ae9-462a-8d2d-bec7c0b42082"
         PVP_ENTRA_CLIENT_ID: "be03228f-72cb-4382-8e09-3d859faa3b76"
+        # Hearings from HMC and cases from CCD, read with an S2S token and an IDAM sign-in (secrets below).
+        PVP_HMC_URL: http://hmc-cft-hearing-service-aat.service.core-compute-aat.internal
+        PVP_CCD_URL: http://ccd-data-store-api-aat.service.core-compute-aat.internal
+        PVP_S2S_URL: http://rpe-service-auth-provider-aat.service.core-compute-aat.internal
+        PVP_S2S_MICROSERVICE: pvp_api
+        PVP_IDAM_URL: https://idam-api.aat.platform.hmcts.net
+        PVP_IDAM_CLIENT_ID: pvp-api
+        # HMC's hearing messages. The pod signs in to Service Bus as pvp-aat-mi. Unset both to stop receiving.
+        PVP_HMC_SERVICEBUS_NAMESPACE: hmc-servicebus-aat.servicebus.windows.net
+        PVP_HMC_SERVICEBUS_SUBSCRIPTION: hmc-to-pvp-subscription-aat
       keyVaults:
         pvp:
           secrets:
@@ -34,3 +44,13 @@ spec:
               alias: PVP_OPTIC_API_KEY
             - name: optic-api-secret
               alias: PVP_OPTIC_API_SECRET
+            - name: s2s-secret
+              alias: PVP_S2S_SECRET
+            - name: idam-client-secret
+              alias: PVP_IDAM_CLIENT_SECRET
+            # TODO: a temporary login that ends on 17 January 2027. Move to idam-system-username and
+            # idam-system-password before then, and before these two are deleted, or new pods can't mount their secrets.
+            - name: idam-caseworker-username
+              alias: PVP_IDAM_USERNAME
+            - name: idam-caseworker-password
+              alias: PVP_IDAM_PASSWORD
